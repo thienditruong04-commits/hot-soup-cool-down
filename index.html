@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Why does hot soup cool down faster when you blow on it?</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 14px 48px;
+      background: #fff9ef;
+      color: #22262e;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid #22262e;
+      border-radius: 14px;
+      padding: 28px 26px;
+      box-shadow: 6px 6px 0 #fde68a;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+    }
+
+    .pill {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.2;
+      color: #111827;
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      font-size: 17px;
+      color: #4b5563;
+    }
+
+    h2 {
+      margin: 28px 0 8px;
+      font-size: 21px;
+      color: #111827;
+      border-bottom: 2px dashed #fcd34d;
+      padding-bottom: 4px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .fact {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 15px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .game-card {
+      margin: 16px 0 22px;
+      padding: 16px;
+      border: 2px solid #22262e;
+      border-radius: 12px;
+      background: #fffdf8;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .game-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .badge {
+      background: #fef3c7;
+      border: 1.5px solid #22262e;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .big-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 700;
+      border: 2px solid #22262e;
+      border-radius: 10px;
+      background: #bae6fd;
+      color: #0f172a;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .big-btn:active { transform: translateY(2px); }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .opt-btn {
+      flex: 1 1 140px;
+      padding: 12px 10px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 2px solid #22262e;
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+
+    .opt-btn.active {
+      background: #fde68a;
+    }
+
+    .meter-wrap {
+      width: 100%;
+      height: 24px;
+      border: 2px solid #22262e;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #f1f5f9;
+      margin-bottom: 8px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #38bdf8, #fb923c, #ef4444);
+      transition: width 0.2s ease;
+    }
+
+    .status {
+      font-size: 14px;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #f97316;
+      cursor: pointer;
+      margin: 6px 0 10px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      border: 2px solid #22262e;
+      border-radius: 10px;
+      background: #eff6ff;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .bowl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .bowl-box {
+      border: 2px solid #22262e;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      background: #fff;
+      font-weight: 700;
+    }
+
+    .bowl-box:hover { background: #fef9c3; }
+
+    .summary {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #e0f2fe;
+      border: 2px solid #22262e;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="tag-row">
+      <span class="pill">everyday science</span>
+      <span class="pill">6 mini-games</span>
+      <span class="pill">heat &amp; kitchen</span>
+    </div>
+
+    <h1>Why does hot soup cool down faster when you blow on it?</h1>
+    <p class="subtitle">
+      You blow on a spoonful of soup, wait two seconds, and suddenly it's fine to eat. Meanwhile,
+      the rest of the bowl is still boiling. Here is what is actually happening, told through six
+      tiny games you can play with just a tap.
+    </p>
+
+    <p>
+      We think of "cold" as something that sneaks into our food. In reality, cold isn't a stuff at
+      all. Only <b>heat</b> moves, and it always travels from the hotter thing (your soup) to the
+      cooler thing (the air, your spoon, your table). Every trick people use to cool food down is
+      really just a way to help heat escape faster.
+    </p>
+
+    <!-- GAME 1 -->
+    <h2>1. Blowing pushes the invisible heat blanket away</h2>
+    <p>
+      Right above a hot bowl sits a thin layer of warm, humid air. It acts like a cozy jacket that
+      traps heat inside the soup. When you blow, you sweep that warm jacket away and replace it
+      with cooler, drier air so evaporation can speed up again.
+    </p>
+
+    <div class="game-card">
+      <div class="game-head">
+        <span>Game 1: Blow the soup!</span>
+        <span class="badge" id="g1Temp">90°C</span>
+      </div>
+      <div class="meter-wrap"><div class="meter-fill" id="g1Bar"></div></div>
+      <button class="big-btn" id="g1Blow" type="button">💨 TAP TO BLOW</button>
+      <div class="row">
+        <button class="opt-btn" id="g1Reset" type="button">Reheat soup</button>
+      </div>
+      <div class="status" id="g1Status">Hot! Keep blowing until it drops below 55°C.</div>
+    </div>
+
+    <div class="fact">
+      <b>Cool detail:</b> blowing doesn't cool soup because your breath is icy (your breath is
+      around 35°C, which is actually warm!). It works because moving air triggers faster
+      <b>evaporation</b>, and evaporation steals heat from the liquid.
+    </div>
+
+    <!-- GAME 2 -->
+    <h2>2. Stirring drags the lava from the bottom</h2>
+    <p>
+      Have you ever taken a bite from the top edge, thought it was safe, and then burned your tongue
+      on the middle? The top cools first because it touches the air. Stirring brings the trapped hot
+      soup from the bottom straight up to the surface where it can let heat out.
+    </p>
+
+    <div class="game-card">
+      <div class="game-head">
+        <span>Game 2: Stir the pot</span>
+        <span class="badge" id="g2Diff">Evenness: 0%</span>
+      </div>
+      <canvas id="g2Canvas" width="600" height="140"></canvas>
+      <button class="big-btn" id="g2Stir" type="button">🥄 STIR (TAP!)</button>
+      <div class="status" id="g2Status">Red dots are hot bottom soup. Stir to mix them up!</div>
+    </div>
+
+    <!-- GAME 3 -->
+    <h2>3. Wide bowls win over tall mugs</h2>
+    <p>
+      Heat can only leave the soup where the soup touches the air. A tall, narrow mug hides most of
+      the soup deep inside. A wide, shallow bowl spreads the exact same soup out so way more of it
+      meets the cool room air at the same time.
+    </p>
+
+    <div class="game-card">
+      <div class="game-head">
+        <span>Game 3: Tap the bowl that cools fastest</span>
+        <span class="badge" id="g3Score">Score: 0</span>
+      </div>
+      <div class="bowl-grid">
+        <div class="bowl-box" data-pick="wide">🍲 Wide Flat Bowl</div>
+        <div class="bowl-box" data-pick="tall">🥤 Tall Narrow Mug</div>
+      </div>
+      <div class="status" id="g3Status">Pick one to test!</div>
+    </div>
+
+    <!-- GAME 4 -->
+    <h2>4. Metal spoons steal heat faster than wood</h2>
+    <p>
+      If you leave a metal spoon in hot soup, the handle gets warm fast. A wooden spoon barely
+      changes. That is because metal is a <b>good conductor</b>: heat races right through it and
+      into the air. Wood is an insulator, so it traps heat in place.
+    </p>
+
+    <div class="game-card">
+      <div class="game-head">
+        <span>Game 4: Switch the spoon</span>
+        <span class="badge" id="g4Label">Metal</span>
+      </div>
+      <div class="row">
+        <button class="opt-btn active" data-spoon="metal" type="button">🥄 Metal spoon</button>
+        <button class="opt-btn" data-spoon="wood" type="button">🪵 Wooden spoon</button>
+        <button class="opt-btn" data-spoon="plastic" type="button">🍴 Plastic spoon</button>
+      </div>
+      <div class="meter-wrap"><div class="meter-fill" id="g4Bar" style="width:85%"></div></div>
+      <div class="status" id="g4Status">Metal pulls heat out super fast (great for cooling, watch your fingers!).</div>
+    </div>
+
+    <!-- GAME 5 -->
+    <h2>5. Why steam disappears</h2>
+    <p>
+      When you see "steam" curling off soup, you are actually seeing tiny droplets of water cooling
+      back down into mist. The hotter the soup, the faster water molecules jump into the air. Drag
+      the slider to watch how lively the molecules get.
+    </p>
+
+    <div class="game-card">
+      <div class="game-head">
+        <span>Game 5: Heat slider</span>
+        <span class="badge" id="g5Val">70°C</span>
+      </div>
+      <input type="range" id="g5Slider" min="20" max="100" value="70">
+      <canvas id="g5Canvas" width="600" height="120"></canvas>
+      <div class="status" id="g5Status">Slide left for sleepy cold molecules, right for hyper boiling ones.</div>
+    </div>
+
+    <!-- GAME 6 -->
+    <h2>6. Wait or blow? Quick temperature catch!</h2>
+    <p>
+      The best eating zone for soup is right around <b>50–60°C</b>—warm enough to taste amazing,
+      cool enough not to burn your tongue. Hit start, then tap when the thermometer enters the green
+      zone.
+    </p>
+
+    <div class="game-card">
+      <div class="game-head">
+        <span>Game 6: Catch the perfect sip</span>
+        <span class="badge" id="g6Now">85°C</span>
+      </div>
+      <div class="meter-wrap"><div class="meter-fill" id="g6Bar" style="width:85%"></div></div>
+      <div class="row">
+        <button class="big-btn" id="g6Start" type="button" style="flex:1">Start Cooling</button>
+        <button class="big-btn" id="g6Sip" type="button" style="flex:1;background:#bbf7d0">😋 SIP NOW!</button>
+      </div>
+      <div class="status" id="g6Status">Target: 50°C to 60°C. Press Start Cooling!</div>
+    </div>
+
+    <div class="summary">
+      <b>Put it all together:</b> Next time dinner is lava-hot, pour it into a wide bowl, stir up
+      the bottom layer, stick a metal spoon in it, and blow the warm air blanket away. That's four
+      different branches of physics just to eat soup without burning your tongue.
+    </div>
+  </div>
+
+  <script>
+    // GAME 1: Blowing
+    let g1T = 90;
+    const g1Temp = document.getElementById("g1Temp");
+    const g1Bar = document.getElementById("g1Bar");
+    const g1Status = document.getElementById("g1Status");
+
+    function drawG1() {
+      g1Temp.textContent = g1T + "°C";
+      g1Bar.style.width = Math.max(8, g1T) + "%";
+      if (g1T <= 55) {
+        g1Status.textContent = "Yum! " + g1T + "°C is safe to eat now.";
+      } else {
+        g1Status.textContent = "Still hot (" + g1T + "°C)! Keep tapping to blow the warm air away.";
+      }
+    }
+
+    document.getElementById("g1Blow").addEventListener("click", () => {
+      g1T = Math.max(35, g1T - 5);
+      drawG1();
+    });
+    document.getElementById("g1Reset").addEventListener("click", () => {
+      g1T = 90;
+      drawG1();
+    });
+    drawG1();
+
+    // GAME 2: Stirring dots
+    const g2C = document.getElementById("g2Canvas");
+    const g2Ctx = g2C.getContext("2d");
+    const g2Diff = document.getElementById("g2Diff");
+    const g2Status = document.getElementById("g2Status");
+    let dots = [];
+    let mix = 0;
+
+    for (let i = 0; i < 36; i++) {
+      dots.push({
+        x: 30 + Math.random() * 540,
+        y: i < 18 ? 90 + Math.random() * 35 : 15 + Math.random() * 35,
+        hot: i < 18
+      });
+    }
+
+    function drawG2() {
+      g2Ctx.clearRect(0, 0, g2C.width, g2C.height);
+      g2Ctx.fillStyle = "#fef3c7";
+      g2Ctx.fillRect(0, 0, g2C.width, g2C.height);
+      dots.forEach(d => {
+        g2Ctx.beginPath();
+        g2Ctx.arc(d.x, d.y, 8, 0, Math.PI * 2);
+        g2Ctx.fillStyle = d.hot ? "#ef4444" : "#38bdf8";
+        g2Ctx.fill();
+        g2Ctx.strokeStyle = "#22262e";
+        g2Ctx.stroke();
+      });
+      g2Diff.textContent = "Evenness: " + mix + "%";
+    }
+
+    document.getElementById("g2Stir").addEventListener("click", () => {
+      mix = Math.min(100, mix + 20);
+      dots.forEach(d => {
+        d.x = 30 + Math.random() * 540;
+        d.y = 18 + Math.random() * 104;
+      });
+      drawG2();
+      g2Status.textContent = mix >= 100
+        ? "Perfectly mixed! No surprise lava pockets at the bottom."
+        : "Keep stirring — hot and cool layers are blending!";
+    });
+    drawG2();
+
+    // GAME 3: Bowl pick
+    let g3S = 0;
+    const g3Score = document.getElementById("g3Score");
+    const g3Status = document.getElementById("g3Status");
+    document.querySelectorAll(".bowl-box").forEach(box => {
+      box.addEventListener("click", () => {
+        if (box.dataset.pick === "wide") {
+          g3S++;
+          g3Score.textContent = "Score: " + g3S;
+          g3Status.textContent = "Yes! More surface area touches cool air, so heat escapes faster.";
+        } else {
+          g3Status.textContent = "Not quite — a tall mug traps heat inside. Try the wide bowl!";
+        }
+      });
+    });
+
+    // GAME 4: Spoon conductor
+    const spoonInfo = {
+      metal: { label: "Metal", pct: 90, msg: "Metal pulls heat out super fast (great for cooling, watch your fingers!)." },
+      wood: { label: "Wood", pct: 25, msg: "Wood is an insulator — heat stays trapped inside the soup." },
+      plastic: { label: "Plastic", pct: 35, msg: "Plastic moves heat slowly, so the handle stays cool." }
+    };
+    document.querySelectorAll("[data-spoon]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-spoon]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const s = spoonInfo[btn.dataset.spoon];
+        document.getElementById("g4Label").textContent = s.label;
+        document.getElementById("g4Bar").style.width = s.pct + "%";
+        document.getElementById("g4Status").textContent = s.msg;
+      });
+    });
+
+    // GAME 5: Molecules slider
+    const g5Slider = document.getElementById("g5Slider");
+    const g5Val = document.getElementById("g5Val");
+    const g5C = document.getElementById("g5Canvas");
+    const g5Ctx = g5C.getContext("2d");
+    const g5Status = document.getElementById("g5Status");
+    let parts = Array.from({ length: 22 }, () => ({
+      x: 30 + Math.random() * 540,
+      y: 20 + Math.random() * 80,
+      vx: (Math.random() - 0.5) * 2,
+      vy: (Math.random() - 0.5) * 2
+    }));
+
+    function tickG5() {
+      const t = Number(g5Slider.value);
+      g5Val.textContent = t + "°C";
+      const speed = (t - 10) / 18;
+      g5Ctx.clearRect(0, 0, g5C.width, g5C.height);
+      parts.forEach(p => {
+        p.x += p.vx * speed;
+        p.y += p.vy * speed;
+        if (p.x < 10 || p.x > g5C.width - 10) p.vx *= -1;
+        if (p.y < 10 || p.y > g5C.height - 10) p.vy *= -1;
+        g5Ctx.beginPath();
+        g5Ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        g5Ctx.fillStyle = t >= 75 ? "#f97316" : t >= 45 ? "#fbbf24" : "#38bdf8";
+        g5Ctx.fill();
+      });
+      g5Status.textContent = t >= 85
+        ? "Steaming hot! Molecules bounce fast and jump into the air."
+        : t <= 35
+          ? "Cool & sleepy — barely any steam escapes."
+          : "Warm and calm.";
+      requestAnimationFrame(tickG5);
+    }
+    tickG5();
+
+    // GAME 6: Sip timing
+    let g6T = 85;
+    let g6Timer = null;
+    const g6Now = document.getElementById("g6Now");
+    const g6Bar = document.getElementById("g6Bar");
+    const g6Status = document.getElementById("g6Status");
+
+    document.getElementById("g6Start").addEventListener("click", () => {
+      clearInterval(g6Timer);
+      g6T = 92;
+      g6Now.textContent = g6T + "°C";
+      g6Bar.style.width = g6T + "%";
+      g6Status.textContent = "Cooling... tap SIP NOW between 50°C and 60°C!";
+      g6Timer = setInterval(() => {
+        g6T = Math.max(30, g6T - 2);
+        g6Now.textContent = g6T + "°C";
+        g6Bar.style.width = g6T + "%";
+        if (g6T <= 30) {
+          clearInterval(g6Timer);
+          g6Status.textContent = "Too cold! Hit Start Cooling to try again.";
+        }
+      }, 240);
+    });
+
+    document.getElementById("g6Sip").addEventListener("click", () => {
+      if (!g6Timer) return;
+      clearInterval(g6Timer);
+      g6Timer = null;
+      if (g6T >= 50 && g6T <= 60) {
+        g6Status.textContent = "Spot on! " + g6T + "°C — perfect warm sip.";
+      } else if (g6T > 60) {
+        g6Status.textContent = "Ouch! " + g6T + "°C is still too hot.";
+      } else {
+        g6Status.textContent = "Brr, " + g6T + "°C got a bit chilly. Try again!";
+      }
+    });
+  </script>
+</body>
+</html>
